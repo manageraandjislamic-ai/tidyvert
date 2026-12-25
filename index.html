@@ -1,5 +1,122 @@
-<!doctype html><html lang="en"><head><title>Tidyvert support</title><meta name="description" content="Help with the Tidyvert app for iPhone and iPad."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="icon.png"><style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#14181f;--dim:#5a6472;--line:#e2e6ec;--a:#1d5fd1}@media(prefers-color-scheme:dark){:root{--bg:#0e1116;--card:#171c24;--ink:#f2f4f7;--dim:#a3adba;--line:#2a313c;--a:#8db8ff}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,system-ui,"Segoe UI",sans-serif}main{max-width:680px;margin:0 auto;padding:40px 20px 64px}
-header{display:flex;align-items:center;gap:14px;margin-bottom:28px}header img{width:56px;height:56px;border-radius:13px}h1{font-size:30px;line-height:1.2;margin:0}h2{font-size:20px;margin:34px 0 8px}p,li{color:var(--dim)}strong{color:var(--ink)}a{color:var(--a)}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}summary{font-weight:600;cursor:pointer}footer{border-top:1px solid var(--line);margin-top:44px;padding-top:16px;font-size:15px}</style></head><body><main><header><img src="icon.png" alt=""><h1>Tidyvert support</h1></header><p>Tidyvert converts videos, photos and PDFs, and helps you free up space on your iPhone or iPad.</p><h2>Contact</h2><p>Email <a href="mailto:tidyvert.help@gmail.com">tidyvert.help@gmail.com</a> and tell us your device, your iOS version and what happened.</p><h2>Common questions</h2><details><summary>Where do my converted files go?</summary><p>They appear under Recent on the Convert tab. Tap <strong>Save to Photos</strong> or <strong>Share</strong> to keep a copy somewhere else.</p></details><details><summary>Can I get back something I deleted?</summary><p>Photos and videos go to Recently Deleted in the Photos app, where they usually stay for up to 30 days. Emails go to Trash in Gmail or Deleted Items in Outlook. Files removed from a folder may be deleted straight away, so check the list before you confirm.</p></details><details><summary>I bought Pro but it isn't unlocked</summary><p>Open Settings in Tidyvert and tap <strong>Restore purchase</strong>. Use the same Apple account you bought it with.</p></details><details><summary>How do I get a refund?</summary><p>Apple handles all payments. Ask for a refund at <a href='https://reportaproblem.apple.com'>reportaproblem.apple.com</a>.</p></details><details><summary>How do I disconnect my email?</summary><p>Open Clean Up, then Old unread emails, and sign out. You can also remove Tidyvert from your Google or Microsoft account's security settings.</p></details><details><summary>Why can't my file get any smaller?</summary><p>Some files are already compressed about as far as they can go. Try a smaller size, or HEVC for videos.</p></details><footer><a href="index.html">Support</a> &nbsp; <a href="privacy.html">Privacy policy</a></footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidyvert: convert files, clear up space</title>
+<meta name="description" content="Convert videos, photos and PDFs, and clear out the clutter on your iPhone or iPad. No ads, no watermarks.">
+<meta property="og:title" content="Tidyvert">
+<meta property="og:description" content="Messy files in. Tidy files out.">
+<meta property="og:image" content="https://manageraandjislamic-ai.github.io/tidyvert/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+:root{--paper:#fff3f8;--desk:#ffdcea;--ink:#2a1747;--dim:#6b5a86;--file:#fff;--edge:#2a174714;--violet:#6a4cf0;--pink:#ff5c9e;--sun:#ffd34d;--mint:#0d6446;--mint-bg:#d3f6e6;--night:#2a1747}
+@media(prefers-color-scheme:dark){:root{--paper:#190f2b;--desk:#2b1a48;--ink:#fbeff7;--dim:#c0b0d8;--file:#4d3580;--edge:#ffffff30;--mint:#7be8bf;--mint-bg:#1c4a42;--night:#0f0820}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px}
+nav{display:flex;align-items:center;gap:12px;padding:18px 0;font-weight:700}
+nav img{width:40px;height:40px;border-radius:10px}
+nav span{flex:1;font-size:21px}
+nav a{text-decoration:none;padding:10px 4px;font-size:16px}
+nav a:hover{text-decoration:underline}
+h1{font-size:clamp(42px,8.4vw,92px);line-height:.98;letter-spacing:-.035em;font-weight:900;margin:26px 0 16px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--violet)}
+@media(prefers-color-scheme:dark){h1 em{color:var(--pink)}}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--dim);max-width:33em;margin:0 0 26px}
+/* The desk: a real grid that JavaScript messes up, so it is tidy even without it. */
+.desk{background:var(--desk);border-radius:34px;padding:24px 24px 20px;position:relative}
+.files{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.file{appearance:none;border:0;font:inherit;text-align:left;color:var(--ink);background:var(--file);border-radius:16px 34px 16px 16px;padding:16px;min-height:142px;display:flex;flex-direction:column;cursor:pointer;position:relative;box-shadow:inset 0 0 0 1px var(--edge),0 8px 18px rgb(20 8 40/.24);transition:transform .65s cubic-bezier(.3,1.35,.5,1),background .3s;touch-action:manipulation}
+.file:hover{z-index:5}
+.file:active{scale:.96}
+.file b{font-size:27px;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.file small{color:var(--dim);font-size:14px;line-height:1.3;margin-top:5px;overflow-wrap:anywhere}
+.file i{font-style:normal;font-weight:800;font-size:15px;margin-top:auto;padding-top:8px}
+.file::before{content:"";width:34px;height:7px;border-radius:4px;background:var(--c);margin-bottom:12px}
+.file.done{background:var(--mint-bg)}
+.file.done i{color:var(--mint)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px;position:relative;z-index:10}
+.go{appearance:none;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:20px;line-height:1;color:#fff;background:var(--violet);border-radius:99px;padding:19px 30px;transition:transform .15s}
+.go:hover{transform:translateY(-2px)}.go:active{transform:scale(.97)}
+.score{font-weight:800;min-width:12em;font-size:20px;font-variant-numeric:tabular-nums}
+.note{flex-basis:100%;font-size:14px;color:var(--dim);margin:0}
+.soon{display:inline-block;background:var(--sun);color:#2a1747;font-weight:800;font-size:16px;border-radius:99px;padding:9px 18px;margin:0 0 30px;rotate:-1.5deg}
+h2{font-size:clamp(32px,5vw,54px);line-height:1.04;letter-spacing:-.03em;font-weight:900;margin:0 0 14px;text-wrap:balance}
+section{padding:clamp(64px,10vw,116px) 0 0}
+.shots{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x proximity;padding:28px max(20px,calc((100vw - 1020px)/2)) 34px;scrollbar-width:thin}
+.shots figure{flex:0 0 min(262px,70vw);margin:0;scroll-snap-align:center}
+.shots img{width:100%;height:auto;display:block;border-radius:34px;box-shadow:0 14px 34px rgb(42 23 71/.26)}
+figcaption{padding:18px 6px 0;color:var(--dim);font-size:16px}
+figcaption strong{display:block;color:var(--ink);font-size:21px;line-height:1.2;margin-bottom:4px}
+.night{background:var(--night);color:#fbeff7;margin-top:clamp(64px,10vw,116px);padding:clamp(56px,9vw,100px) 0;border-radius:44px 44px 0 0}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.night p{color:#cdbfe2;margin:0 0 14px;max-width:34em}
+.price{background:#fff;color:#2a1747;border-radius:28px;padding:28px;rotate:1.5deg}
+.price p{color:#5d4b7a;margin:4px 0 18px}.price h3{font-size:27px;margin:0;font-weight:900;letter-spacing:-.02em}
+.price h3+p:last-child{margin-bottom:0}
+footer{background:var(--night);color:#cdbfe2;padding:0 0 40px;font-size:16px}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 24px;border-top:1px solid #ffffff26;padding-top:22px}
+footer a{padding:8px 0}
+.dot{position:fixed;width:12px;height:12px;border-radius:4px;pointer-events:none;z-index:50}
+@media(max-width:860px){.files{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:560px){.files{grid-template-columns:repeat(2,1fr);gap:12px}.desk{margin:0 -8px;padding:16px;border-radius:26px}.file{min-height:128px;padding:13px}.file b{font-size:23px}.file:nth-child(n+9){display:none}.score{flex-basis:100%}.go{width:100%}nav a.opt{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.file,.go{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><img src="icon.png" alt=""><span>Tidyvert</span><a class="opt" href="#see">See the app</a><a href="support.html">Help</a></nav>
+<h1>Messy files in. <em>Tidy files out.</em></h1>
+<p class="lead">Tidyvert turns your videos, photos and PDFs into the kind of file you need, then helps you clear out the clutter. All on your iPhone or iPad.</p>
+<p class="soon">Coming soon to the App Store</p>
+<div class="desk">
+<div class="files" id="files"></div>
+<div class="bar"><button class="go" id="go">Tidy the lot</button><span class="score" id="score" aria-live="polite">Tap a file to tidy it</span><p class="note">Just a toy with made-up files. The real app works on yours.</p></div>
+</div>
+</div>
+
+<section id="see"><div class="wrap"><h2>One app, two jobs</h2><p class="lead">Converting on one side, cleaning up on the other.</p></div>
+<div class="shots" tabindex="0" aria-label="Screenshots of Tidyvert">
+<figure><img src="shot-1home.jpg" width="600" height="1304" alt="The Convert tab, ready to choose a video, photo or PDF"><figcaption><strong>Pick anything</strong>Videos, photos or PDFs, from your Photo Album or Files.</figcaption></figure>
+<figure><img src="shot-5clean.jpg" width="600" height="1304" loading="lazy" alt="The Clean Up tab"><figcaption><strong>Find the space hogs</strong>Duplicate photos, giant videos and years of unread email.</figcaption></figure>
+<figure><img src="shot-2video.jpg" width="600" height="1304" loading="lazy" alt="Editing a video: trim, rotate, speed and format"><figcaption><strong>Fix the video first</strong>Trim it, turn it the right way up, or play it at double speed.</figcaption></figure>
+<figure><img src="shot-3photo.jpg" width="600" height="1304" loading="lazy" alt="Resizing a photo for Instagram"><figcaption><strong>Exactly the right size</strong>Ready-made sizes for Instagram, YouTube and profile pictures.</figcaption></figure>
+<figure><img src="shot-4pdf.jpg" width="600" height="1304" loading="lazy" alt="Joining three PDFs into one"><figcaption><strong>Three PDFs? Now one.</strong>Put them in order and join them, or keep only the pages you need.</figcaption></figure>
+</div></section>
+
+<div class="night"><div class="wrap two">
+<div><h2>Your stuff stays your stuff</h2><p>Converting happens on your device, so your files are never uploaded to us. There are no ads, no tracking and no watermarks.</p><p>Nothing gets deleted until you say so. And if you connect your email to clear it out, your device talks straight to your email service, not to us.</p><p><a href="privacy.html">Read the privacy policy</a></p></div>
+<div class="price"><h3>Free</h3><p>Three goes a day, every day.</p><h3>Pro</h3><p>No daily limit. Pay once and keep it. There is no subscription.</p></div>
+</div></div>
+<footer><div class="wrap"><div class="in"><a href="support.html">Help</a><a href="privacy.html">Privacy</a><a href="mailto:tidyvert.help@gmail.com">tidyvert.help@gmail.com</a></div></div></footer>
+
+<script>
+// [type, name, size note, type after, note after, MB saved, colour]
+const FILES=[["MOV","beach day","72 MB","MP4","14 MB",58,"#6a4cf0"],["PDF","school form (scan)","24 MB","PDF","3 MB",21,"#ff5c9e"],["HEIC","holiday photo","Won't open on PC","JPG","Opens fine",0,"#ffb224"],["4×","same photo of the cat","12 MB","1×","Best one kept",9,"#1fb58a"],["MOV","sideways, of course","40 MB","MP4","Right way up",31,"#6a4cf0"],
+["PNG","giant screenshot","9 MB","HEIC","1 MB",8,"#ffb224"],["3 PDFs","tickets, map, hotel","3 files","1 PDF","All in order",0,"#ff5c9e"],["812","unread emails","Since 2019","0","In the bin",0,"#1fb58a"],["MOV","the dog sneezing","18 MB","GIF","On a loop forever",0,"#6a4cf0"],["JPG","new profile pic","4000 px","JPG","400 × 400",0,"#ffb224"]];
+const MESS=[[8,3,-7],[-9,-4,6],[7,10,-4],[-6,-5,9],[-9,3,-8],[4,-6,8],[9,5,-9],[-7,-7,5],[8,-3,-6],[-10,-8,7]];
+const box=document.getElementById("files"),score=document.getElementById("score"),go=document.getElementById("go"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let shown=0,timer;
+const cards=FILES.map(f=>{const b=document.createElement("button");b.className="file";b.style.setProperty("--c",f[6]);b.f=f;b.onclick=()=>{b.done?null:tidy(b);tally()};box.append(b);return b});
+const live=()=>cards.filter(c=>c.offsetParent);
+function paint(b){const[a,n,s,t,u]=b.f;b.classList.toggle("done",!!b.done);b.innerHTML=`<b>${b.done?t:a}</b><small>${n}</small><i>${b.done?"✓ "+u:s}</i>`}
+function mess(){live().forEach((b,i)=>{b.done=false;paint(b);b.style.transform="none";
+  // Hand-picked so it looks messy but every label stays readable.
+  const small=innerWidth<=860,[px,py,deg]=MESS[i],k=small?.5:1;
+  b.style.transform=`translate(${px*b.offsetWidth*k/100}px,${py*b.offsetHeight*k/100}px) rotate(${deg*(small?.6:1)}deg)`});shown=0;score.textContent="Tap a file to tidy it";go.textContent="Tidy the lot"}
+function tidy(b){b.done=true;b.style.transform="none";paint(b);pop(b)}
+function pop(b){if(calm)return;const r=b.getBoundingClientRect();for(let i=0;i<9;i++){const d=document.createElement("span");d.className="dot";d.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;background:${["#ff5c9e","#6a4cf0","#ffd34d","#1fb58a"][i%4]}`;document.body.append(d);const a=i/9*6.28;d.animate([{transform:"translate(-50%,-50%)"},{transform:`translate(${Math.cos(a)*r.width*.75}px,${Math.sin(a)*r.height*.75}px) rotate(220deg) scale(.2)`,opacity:0}],{duration:620,easing:"cubic-bezier(.1,.7,.3,1)"}).onfinish=()=>d.remove()}}
+function tally(){const l=live(),n=l.filter(c=>c.done).length,mb=l.reduce((s,c)=>s+(c.done?c.f[5]:0),0),all=n===l.length;
+  go.textContent=all?"Make a mess again":"Tidy the lot";clearInterval(timer);
+  const say=v=>score.textContent=(all?"All tidy! ":"")+v+" MB cleared";if(calm){shown=mb;say(mb);return}
+  timer=setInterval(()=>{shown+=Math.sign(mb-shown)*Math.min(3,Math.abs(mb-shown));say(shown);if(shown===mb)clearInterval(timer)},24);if(shown===mb)say(mb)}
+go.onclick=()=>{const left=live().filter(c=>!c.done);if(!left.length){mess();return}go.disabled=true;left.forEach((b,i)=>setTimeout(()=>{if(!b.done)tidy(b);tally();if(i===left.length-1)go.disabled=false},calm?0:i*110))};
+cards.forEach(paint);mess();
+let w=innerWidth;addEventListener("resize",()=>{if(innerWidth!==w){w=innerWidth;mess()}});
+</script>
+</body>
+</html>
